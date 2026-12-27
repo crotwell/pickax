@@ -7,6 +7,7 @@ keymap_desc = {
     'REMOVE_PICK': "Delete pick at the current mouse location",
     'DISPLAY_PICKS': "Display your picks",
     'DISPLAY_ALL_PICKS': "Display all picks",
+    'TOGGLE_USGS_PICKS': "Show or hide USGS pick lines and labels",
     'NEXT_FILTER': "Apply next filter",
     'PREV_FILTER': "Apply previous filter",
     'AMP_MODE': "Toggle amplitude scale, indivudual min-max or all on same",

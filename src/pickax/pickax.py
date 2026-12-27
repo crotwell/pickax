@@ -296,6 +296,12 @@ class PickAx:
             if event.inaxes is not None:
                 self.do_pick(event, phase="S")
             self.fig.canvas.draw_idle()
+        elif self.config.keymap[event.key] == "TOGGLE_USGS_PICKS":
+            self.config.show_usgs_picks = not self.config.show_usgs_picks
+            for sg in self.seismographList:
+                for flag in sg.flags:
+                    flag.update_visibility()
+            self.fig.canvas.draw_idle()
         elif self.config.keymap[event.key]  == "DISPLAY_PICKS":
             print(self.display_picks(author=self.config.creation_info.author))
         elif self.config.keymap[event.key]  == "DISPLAY_ALL_PICKS":

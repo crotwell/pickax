@@ -32,6 +32,8 @@ class PickFlag:
     def event_on_flag(self, event):
         if self.line_artist is None or self.label_artist is None:
             return
+        if not self.line_artist.get_visible():
+            return False
         if event.inaxes != self.line_artist.axes and event.inaxes != self.label_artist.axes:
             return False
         line_contains, line_attrd = self.line_artist.contains(event)
@@ -110,7 +112,23 @@ class PickFlag:
         label = ax.annotate(label_str, xy=(x[1], mean+hw*0.9), xytext=(x[1], mean+hw*0.9),  color=color)
         self.line_artist = ln
         self.label_artist = label
+        self.update_visibility()
         return ln, label
+
+    def update_visibility(self):
+        """Apply the display setting without changing the event or axis limits."""
+        info = self.pick.creation_info
+        agency = info.agency_id if info else None
+        is_usgs = (agency or "").strip().upper() in {"US", "USGS", "NEIC"} or str(
+            self.pick.resource_id).startswith("quakeml:us.anss.org/pick/")
+        visible = (self.seismograph.config.show_usgs_picks or not is_usgs
+                   or str(self.pick.method_id) == "PickAx")
+        if not visible:
+            self.press = None
+        for artist in (self.line_artist, self.label_artist):
+            if artist is not None:
+                artist.set_visible(visible)
+
     def color_label(self):
         color = None
         label_str = None

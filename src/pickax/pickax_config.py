@@ -17,6 +17,7 @@ DEFAULT_KEYMAP = {
     'F': "PREV_FILTER",
     'y': "AMP_MODE",
     'p': "TIME_MODE",
+    'u': "TOGGLE_USGS_PICKS",
     'x': "ZOOM_IN",
     'X': "ZOOM_OUT",
     'z': "ZOOM_ORIG",
@@ -65,6 +66,7 @@ class PickAxConfig:
         self._model =  None
         self.amplitude_mode = TRACE_AMP
         self.time_mode = RELATIVE_TIME
+        self.show_usgs_picks = True
         self.figsize=(10,8)
         self.creation_info = CreationInfo(author=getuser())
         for k,v in DEFAULT_KEYMAP.items():

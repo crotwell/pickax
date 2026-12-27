@@ -43,6 +43,7 @@ pickax -s JKYD.mseed
 - backspace: Delete pick at the current mouse location
 - d: Display your picks
 - D: Display all picks
+- u: Hide or show USGS pick lines and labels on all channels
 - f: Apply next filter
 - F: Apply previous filter
 - y: Toggle amplitude mode
@@ -61,6 +62,12 @@ pickax -s JKYD.mseed
 - h: Display this help, but you knew that, right?
 
 Picks are draggable with the mouse.
+
+For blind picking, set `config.show_usgs_picks = False` before opening
+PickAx, then press `u` to compare your picks with the catalog. The toggle
+recognizes agency IDs US, USGS and NEIC or a QuakeML pick ID starting with
+`quakeml:us.anss.org/pick/`. Picks made in PickAx stay visible. This changes
+only the plot. The event, printed pick lists and saved data retain all picks.
 
 # Configuration
 
